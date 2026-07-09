@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane id="AnchorPane" fx:id="" prefHeight="529.0" prefWidth="694.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.AppController">
+   <children>
+      <TextField fx:id="txtNombre" layoutX="120.0" layoutY="72.0" prefHeight="26.0" prefWidth="190.0" promptText="Ingrese el nombre del producto" />
+      <TextField fx:id="txtDosis" layoutX="120.0" layoutY="117.0" prefHeight="26.0" prefWidth="190.0" promptText="Ingrese dosis" />
+      <DatePicker fx:id="dpVencimiento" layoutX="120.0" layoutY="167.0" />
+      <RadioButton fx:id="rbMedicamento" layoutX="68.0" layoutY="212.0" mnemonicParsing="false" onAction="#cambiarTipoProducto" text="Medicamento">
+         <toggleGroup>
+            <ToggleGroup fx:id="tipoProducto" />
+         </toggleGroup>
+      </RadioButton>
+      <RadioButton fx:id="rbSuplemento" layoutX="217.0" layoutY="212.0" mnemonicParsing="false" onAction="#cambiarTipoProducto" text="Suplemento" toggleGroup="$tipoProducto" />
+      <CheckBox fx:id="chkReceta" layoutX="47.0" layoutY="256.0" mnemonicParsing="false" text="Requiere Receta?" />
+      <ComboBox fx:id="cmbObjetivo" layoutX="104.0" layoutY="298.0" prefWidth="150.0" promptText="Tipo Suplemento" />
+      <Button fx:id="btnRegistrarProducto" layoutX="62.0" layoutY="368.0" mnemonicParsing="false" onAction="#agregarProducto" prefHeight="26.0" prefWidth="197.0" text="Registrar Producto" textFill="#3f6144">
+         <font>
+            <Font name="Century Gothic Bold" size="10.0" />
+         </font>
+      </Button>
+      <Label fx:id="lblError" layoutX="67.0" layoutY="424.0" text="Verificado..." />
+      <ListView fx:id="lvProductos" layoutX="433.0" layoutY="53.0" prefHeight="200.0" prefWidth="200.0" />
+      <Label layoutX="21.0" layoutY="76.0" text="Nombre/Marca" />
+      <Label layoutX="40.0" layoutY="121.0" text="Dosis (mg)" />
+      <Button fx:id="btnModificarProducto" layoutX="404.0" layoutY="368.0" mnemonicParsing="false" onAction="#modificarProducto" prefHeight="26.0" prefWidth="197.0" text="Modificar Producto" textFill="#3f6144">
+         <font>
+            <Font name="Century Gothic Bold" size="10.0" />
+         </font>
+      </Button>
+      <Button fx:id="btnEliminarProducto" layoutX="398.0" layoutY="428.0" mnemonicParsing="false" onAction="#modificarProducto" prefHeight="26.0" prefWidth="197.0" text="Eliminar Producto" textFill="#3f6144">
+         <font>
+            <Font name="Century Gothic Bold" size="10.0" />
+         </font>
+      </Button>
+      <Label layoutX="59.0" layoutY="171.0" text="Vto" />
+      <Label layoutX="33.0" layoutY="25.0" text="Farmacia Don Alberto">
+         <font>
+            <Font size="23.0" />
+         </font>
+      </Label>
+   </children>
+</AnchorPane>
